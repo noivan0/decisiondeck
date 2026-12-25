@@ -1,0 +1,18 @@
+== 2026-12-22T13:19:49+00:00 node v24.22.1
+
+> decisiondeck@0.1.0 test
+> node --test
+
+✔ classifies blockers above approvals above done (9.49584ms)
+✔ parseReport ranks blockers first and keeps evidence (67.354766ms)
+✔ summarize counts the queue and names the bottleneck (0.669856ms)
+✔ export is readable markdown (4.589803ms)
+✔ file import keeps filename as source; quoted URLs stay clean (0.627302ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1520.646283
