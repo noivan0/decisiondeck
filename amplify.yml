@@ -1,0 +1,15 @@
+# AWS Amplify Hosting build spec — static app, free tier.
+# No build step: the repo root is the publish directory.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Static app - nothing to build"
+  artifacts:
+    baseDirectory: .
+    files:
+      - index.html
+      - src/**/*
+  cache:
+    paths: []
