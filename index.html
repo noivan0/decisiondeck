@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DecisionDeck — the decision inbox for people who run AI agents</title>
+<meta name="description" content="Paste raw AI-agent run reports. DecisionDeck turns them into a ranked queue of approvals, blockers and evidence you can clear in minutes.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◆</span> DecisionDeck</div>
+  <p class="tag">You run the agents. DecisionDeck runs the queue.</p>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <section class="panel">
+    <h2>Import an agent report</h2>
+    <p class="hint">Paste any run report, standup note or log excerpt. Lines are classified into
+    blockers, approvals, risks and done items — with links and metrics kept as evidence.</p>
+    <textarea id="input" rows="7" placeholder="e.g. Deploy blocked: approval card denied, retry needs sign-off https://example.com/run/42"></textarea>
+    <div class="row">
+      <button id="importBtn" class="primary">Add to queue</button>
+      <button id="sampleBtn">Load sample report</button>
+      <button id="exportBtn">Export decisions (.md)</button>
+      <button id="clearBtn" class="danger">Clear decided</button>
+    </div>
+    <p class="hint" id="msg" role="status"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Decision queue <span class="hint">— keys: <kbd>A</kbd> approve · <kbd>H</kbd> hold · <kbd>R</kbd> reject (first open item)</span></h2>
+    <ul id="queue" class="queue"></ul>
+    <p class="hint" id="empty">Queue is clear. Import a report to start.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the AWS Amplify “Amplify Your Ideas” hackathon · #workplace-efficiency ·
+  Runs entirely in your browser — your reports never leave this page.</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
