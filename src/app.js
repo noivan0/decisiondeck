@@ -23,25 +23,33 @@ Kiro login blocked: device code expired twice, awaiting user approval`;
 function render() {
   const s = summarize(items);
   $("stats").innerHTML = [
-    [s.open, "open decisions"], [s.blocked, "blocked"],
-    [s.awaitingApproval, "awaiting approval"], [s.decided, "decided by you"],
-    [s.done, "done by agents"],
-  ].map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`).join("");
+    [s.open, "open decisions", ""], [s.blocked, "blocked", "s-blocked"],
+    [s.awaitingApproval, "awaiting approval", "s-approve"], [s.decided, "decided by you", ""],
+    [s.done, "done by agents", "s-done"],
+  ].map(([n, label, cls]) => `<div class="stat ${cls}"><b>${n}</b><span>${label}</span></div>`).join("");
+  const total = s.open + s.decided;
+  $("progress").hidden = !total;
+  if (total) {
+    const pct = Math.round((s.decided / total) * 100);
+    $("barFill").style.width = pct + "%";
+    $("barLabel").textContent = s.open ? `${pct}% cleared — ${s.open} to go` : "Inbox zero. Every decision cleared.";
+  }
 
   const sorted = [...items].sort((a, b) =>
     (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1) || b.severity - a.severity);
   $("empty").style.display = items.length ? "none" : "block";
+  const nextId = sorted.find((i) => i.status === "open")?.id;
   $("queue").innerHTML = sorted.map((i) => `
-    <li class="item ${i.status !== "open" && i.status !== "done" ? "decided" : ""}">
-      <div class="meta"><span class="badge b-${i.kind}">${i.kind}</span>
+    <li class="item ${i.id === nextId ? "next" : ""} ${i.status !== "open" && i.status !== "done" ? "decided" : ""}">
+      <div class="meta">${i.id === nextId ? '<span class="next-tag">▶ Next decision</span>' : ""}<span class="badge b-${i.kind}">${i.kind}</span>
         <span>${i.source}</span><span>status: ${i.status}</span>
         ${i.evidence.metrics.map((m) => `<span>· ${m}</span>`).join("")}</div>
       <p>${escapeHtml(i.title)}</p>
       ${i.evidence.links.map((l) => `<div><a href="${l}" target="_blank" rel="noopener">${l}</a></div>`).join("")}
       ${i.status === "open" ? `<div class="actions">
-        <button data-act="approved" data-id="${i.id}">Approve</button>
-        <button data-act="held" data-id="${i.id}">Hold</button>
-        <button data-act="rejected" data-id="${i.id}">Reject</button></div>` : ""}
+        <button class="act-approved" data-act="approved" data-id="${i.id}">✓ Approve <kbd>A</kbd></button>
+        <button data-act="held" data-id="${i.id}">Hold <kbd>H</kbd></button>
+        <button class="act-rejected" data-act="rejected" data-id="${i.id}">✕ Reject <kbd>R</kbd></button></div>` : ""}
     </li>`).join("");
 }
 
@@ -71,7 +79,9 @@ $("importBtn").onclick = () => {
   save(); render();
 };
 
-$("sampleBtn").onclick = () => { $("input").value = SAMPLE; $("importBtn").click(); };
+const loadSample = () => { $("input").value = SAMPLE; $("importBtn").click(); };
+$("sampleBtn").onclick = loadSample;
+$("sampleBtn2").onclick = loadSample;
 
 $("exportBtn").onclick = () => {
   const blob = new Blob([toMarkdown(items)], { type: "text/markdown" });
